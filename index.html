@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>每月分帳查詢</title>
+<style>
+  * { box-sizing: border-box; }
+  :root { color-scheme: dark; }
+  body { margin:0; font-family: system-ui, "Noto Sans TC", "PingFang TC", sans-serif; background:#141414;  color:#f5f5f5; }
+  main { max-width: 1080px; margin: 0 auto; padding: 20px 16px 48px; }
+  h1 { font-size: 26px; margin: 8px 0 4px; }
+  .sub { color:#a8a8a8; font-size:14px; margin:0 0 18px; }
+  .month-radio { position:absolute; opacity:0; pointer-events:none; }
+  .month-nav { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:14px; }
+  .month-nav label { cursor:pointer; border-radius:999px; padding:9px 16px; font-size:15px; font-weight:700; background:#2c2c2c; color:#a8a8a8; }
+  .search { margin-bottom:14px; }
+  .search input { width:100%; font-size:16px; padding:12px 16px; border:1px solid #383838; border-radius:999px; background:#232323; color:#f5f5f5; }
+  .hero { background:#232323; border-radius:28px; padding:20px; margin-bottom:16px; }
+  .hero .label { font-size:14px; color:#a8a8a8; }
+  .hero .total { color:#ffc61a; font-size:40px; font-weight:800; font-variant-numeric: tabular-nums; margin:4px 0; }
+  .hero .meta { font-size:14px; color:#a8a8a8; line-height:1.7; }
+  .card { background:#232323; border-radius:28px; padding:8px 16px; }
+  table { width:100%; border-collapse:collapse; font-size:14px; font-variant-numeric: tabular-nums; }
+  th { text-align:right; color:#a8a8a8; font-weight:600; padding:10px 6px; border-bottom:2px solid #383838; white-space:nowrap; }
+  th.l, td.l { text-align:left; }
+  td { text-align:right; padding:10px 6px; border-bottom:1px solid #383838; white-space:nowrap; }
+  td.title { font-weight:600; white-space:normal; min-width:110px; }
+  td.note { white-space:normal; color:#a8a8a8; min-width:80px; }
+  td.yu { font-weight:800; color:#ffc61a; }
+  tfoot td { font-weight:800; border-bottom:none; border-top:2px solid #383838; }
+  .tag { display:inline-block; border:1px solid #383838; border-radius:999px; padding:1px 8px; font-size:12px; color:#a8a8a8; }
+  .pending { margin-top:16px; }
+  .pending h2 { font-size:16px; color:#ff7a72; margin:0 0 8px; }
+  .empty { color:#a8a8a8; padding:20px 0; text-align:center; }
+  .subtotal { color:#a8a8a8; font-size:14px; margin:12px 4px 0; }
+  footer { color:#a8a8a8; font-size:13px; margin-top:20px; line-height:1.8; }
+  @media (max-width: 860px) {
+    thead { display:none; }
+    table, tbody, tfoot, tr, td { display:block; width:100%; }
+    tr { padding:12px; margin:8px 0; border-radius:20px; background:#2c2c2c; }
+    td { display:flex; justify-content:space-between; gap:16px; padding:3px 0; border-bottom:none; text-align:right; white-space:normal; }
+    td::before { content: attr(data-label); color:#a8a8a8; font-weight:600; text-align:left; }
+    td.title { font-size:16px; }
+    tfoot tr { outline:2px solid #ffc61a; }
+  }
+  @media print { .month-nav, .search { display:none; } }
+  .month-section { display:none; }#m-0:checked ~ .sections #sec-0 { display:block; }#m-0:checked ~ .month-nav label[for="m-0"] { background:#ffc61a; color:#1a1a1a; }</style>
+</head>
+<body>
+<main>
+  <h1>每月分帳查詢</h1>
+  <p class="sub">選月份看該月共同開銷與應付金額，也可以搜尋明細名稱。</p>
+  <input class="month-radio" type="radio" name="month" id="m-0" checked aria-label="2026 年 12 月">
+  <nav class="month-nav" aria-label="選擇月份"><label for="m-0">2026 年 12 月（草稿）</label></nav>
+  <div class="search" id="search-wrap" hidden><input id="q" type="search" placeholder="搜尋明細（例如：奶粉、水費）" aria-label="搜尋明細"></div>
+  <div class="sections"><section class="month-section" id="sec-0"><div class="hero"><div class="label">2026 年 12 月・鈺本期應付（已出帳單＋現金，草稿）</div><div class="total">NT$10,440</div><div class="meta">本期實際消費金額合計 NT$26,678・回饋金 NT$384・月 NT$16,238<br>本期：已出帳單＋現金至12/16，鈺應付10,440；未出帳單下期再算</div></div><div class="card"><table><thead><tr><th class="l">日期</th><th class="l">名稱</th><th>台幣</th><th class="l">卡別</th><th>使用點數</th><th>手續費</th><th>實際消費金額</th><th>回饋金（點數）</th><th>鈺</th><th>月</th><th class="l">總算日期</th><th class="l">備註</th></tr></thead><tbody><tr data-search="全聯-奶粉 Cube卡"><td class="l" data-label="日期">2026-11-10</td><td class="l title" data-label="名稱">全聯-奶粉</td><td data-label="台幣">492</td><td class="l" data-label="卡別">Cube卡</td><td data-label="使用點數">0</td><td data-label="手續費">0</td><td data-label="實際消費金額">492</td><td data-label="回饋金（點數）">0</td><td class="yu" data-label="鈺">246</td><td data-label="月">246</td><td class="l" data-label="總算日期">—</td><td class="l note" data-label="備註"></td></tr><tr data-search="MOMO-hyread X pro 10.3電子閱讀器 Cube卡"><td class="l" data-label="日期">2026-11-10</td><td class="l title" data-label="名稱">MOMO-hyread X pro 10.3電子閱讀器</td><td data-label="台幣">14,895</td><td class="l" data-label="卡別">Cube卡</td><td data-label="使用點數">0</td><td data-label="手續費">0</td><td data-label="實際消費金額">14,895</td><td data-label="回饋金（點數）">0</td><td class="yu" data-label="鈺">5,000</td><td data-label="月">9,895</td><td class="l" data-label="總算日期">—</td><td class="l note" data-label="備註">非對半，先生付5000</td></tr><tr data-search="卡多摩-寶寶用品+玩具 永豐-sport卡"><td class="l" data-label="日期">2026-11-16</td><td class="l title" data-label="名稱">卡多摩-寶寶用品+玩具</td><td data-label="台幣">2,227</td><td class="l" data-label="卡別">永豐-sport卡</td><td data-label="使用點數">0</td><td data-label="手續費">0</td><td data-label="實際消費金額">2,227</td><td data-label="回饋金（點數）">89</td><td class="yu" data-label="鈺">1,069</td><td data-label="月">1,158</td><td class="l" data-label="總算日期">—</td><td class="l note" data-label="備註"></td></tr><tr data-search="阿千日本代購 借款"><td class="l" data-label="日期">2026-11-17</td><td class="l title" data-label="名稱">阿千日本代購</td><td data-label="台幣">2,436</td><td class="l" data-label="卡別">借款</td><td data-label="使用點數">0</td><td data-label="手續費">0</td><td data-label="實際消費金額">2,436</td><td data-label="回饋金（點數）">0</td><td class="yu" data-label="鈺">1,218</td><td data-label="月">1,218</td><td class="l" data-label="總算日期">—</td><td class="l note" data-label="備註"></td></tr><tr data-search="蝦皮-浴室刮刀 星展"><td class="l" data-label="日期">2026-11-17</td><td class="l title" data-label="名稱">蝦皮-浴室刮刀</td><td data-label="台幣">268</td><td class="l" data-label="卡別">星展</td><td data-label="使用點數">0</td><td data-label="手續費">0</td><td data-label="實際消費金額">268</td><td data-label="回饋金（點數）">26</td><td class="yu" data-label="鈺">121</td><td data-label="月">147</td><td class="l" data-label="總算日期">—</td><td class="l note" data-label="備註"></td></tr><tr data-search="蝦皮-尿布、濕紙巾 星展"><td class="l" data-label="日期">2026-11-18</td><td class="l title" data-label="名稱">蝦皮-尿布、濕紙巾</td><td data-label="台幣">749</td><td class="l" data-label="卡別">星展</td><td data-label="使用點數">0</td><td data-label="手續費">0</td><td data-label="實際消費金額">749</td><td data-label="回饋金（點數）">75</td><td class="yu" data-label="鈺">337</td><td data-label="月">412</td><td class="l" data-label="總算日期">—</td><td class="l note" data-label="備註"></td></tr><tr data-search="全聯-奶粉 Cube卡"><td class="l" data-label="日期">2026-11-20</td><td class="l title" data-label="名稱">全聯-奶粉</td><td data-label="台幣">492</td><td class="l" data-label="卡別">Cube卡</td><td data-label="使用點數">0</td><td data-label="手續費">0</td><td data-label="實際消費金額">492</td><td data-label="回饋金（點數）">0</td><td class="yu" data-label="鈺">246</td><td data-label="月">246</td><td class="l" data-label="總算日期">—</td><td class="l note" data-label="備註"></td></tr><tr data-search="蝦皮-寶貝雲朵枕 星展"><td class="l" data-label="日期">2026-11-25</td><td class="l title" data-label="名稱">蝦皮-寶貝雲朵枕</td><td data-label="台幣">786</td><td class="l" data-label="卡別">星展</td><td data-label="使用點數">0</td><td data-label="手續費">0</td><td data-label="實際消費金額">786</td><td data-label="回饋金（點數）">78</td><td class="yu" data-label="鈺">354</td><td data-label="月">432</td><td class="l" data-label="總算日期">—</td><td class="l note" data-label="備註"></td></tr><tr data-search="水費（26-0910） 玉山UNICARD卡"><td class="l" data-label="日期">2026-11-25</td><td class="l title" data-label="名稱">水費（26-0910）</td><td data-label="台幣">423</td><td class="l" data-label="卡別">玉山UNICARD卡</td><td data-label="使用點數">0</td><td data-label="手續費">0</td><td data-label="實際消費金額">423</td><td data-label="回饋金（點數）">0</td><td class="yu" data-label="鈺">212</td><td data-label="月">211</td><td class="l" data-label="總算日期">—</td><td class="l note" data-label="備註"></td></tr><tr data-search="10月瓦斯費 玉山UNICARD卡"><td class="l" data-label="日期">2026-11-25</td><td class="l title" data-label="名稱">10月瓦斯費</td><td data-label="台幣">607</td><td class="l" data-label="卡別">玉山UNICARD卡</td><td data-label="使用點數">0</td><td data-label="手續費">0</td><td data-label="實際消費金額">607</td><td data-label="回饋金（點數）">0</td><td class="yu" data-label="鈺">304</td><td data-label="月">303</td><td class="l" data-label="總算日期">—</td><td class="l note" data-label="備註"></td></tr><tr data-search="卡瓦-草莓鮮奶油蛋糕 台企-數位"><td class="l" data-label="日期">2026-12-01</td><td class="l title" data-label="名稱">卡瓦-草莓鮮奶油蛋糕</td><td data-label="台幣">1,849</td><td class="l" data-label="卡別">台企-數位</td><td data-label="使用點數">0</td><td data-label="手續費">0</td><td data-label="實際消費金額">1,849</td><td data-label="回饋金（點數）">0</td><td class="yu" data-label="鈺">925</td><td data-label="月">924</td><td class="l" data-label="總算日期">—</td><td class="l note" data-label="備註"></td></tr><tr data-search="蝦皮-強力磁鐵 星展"><td class="l" data-label="日期">2026-12-04</td><td class="l title" data-label="名稱">蝦皮-強力磁鐵</td><td data-label="台幣">598</td><td class="l" data-label="卡別">星展</td><td data-label="使用點數">0</td><td data-label="手續費">0</td><td data-label="實際消費金額">598</td><td data-label="回饋金（點數）">0</td><td class="yu" data-label="鈺">538</td><td data-label="月">60</td><td class="l" data-label="總算日期">—</td><td class="l note" data-label="備註">先生公司，回饋60歸月</td></tr><tr data-search="美容液 現金"><td class="l" data-label="日期">2026-12-04</td><td class="l title" data-label="名稱">美容液</td><td data-label="台幣">-1,000</td><td class="l" data-label="卡別">現金</td><td data-label="使用點數">0</td><td data-label="手續費">0</td><td data-label="實際消費金額">-1,000</td><td data-label="回饋金（點數）">0</td><td class="yu" data-label="鈺">-1,000</td><td data-label="月">0</td><td class="l" data-label="總算日期">—</td><td class="l note" data-label="備註">現金付款，鈺先付，月應付鈺，從鈺應付扣除</td></tr><tr data-search="Netflix高級會員方案 UBear卡"><td class="l" data-label="日期">2026-12-06</td><td class="l title" data-label="名稱">Netflix高級會員方案</td><td data-label="台幣">466</td><td class="l" data-label="卡別">UBear卡</td><td data-label="使用點數">0</td><td data-label="手續費">0</td><td data-label="實際消費金額">466</td><td data-label="回饋金（點數）">60</td><td class="yu" data-label="鈺">203</td><td data-label="月">263</td><td class="l" data-label="總算日期">—</td><td class="l note" data-label="備註">含國外交易服務費6</td></tr><tr data-search="康是美-日用品 永豐-sport卡"><td class="l" data-label="日期">2026-12-08</td><td class="l title" data-label="名稱">康是美-日用品</td><td data-label="台幣">1,002</td><td class="l" data-label="卡別">永豐-sport卡</td><td data-label="使用點數">0</td><td data-label="手續費">0</td><td data-label="實際消費金額">1,002</td><td data-label="回饋金（點數）">40</td><td class="yu" data-label="鈺">481</td><td data-label="月">521</td><td class="l" data-label="總算日期">—</td><td class="l note" data-label="備註"></td></tr><tr data-search="卡多摩-齊齊玩具 永豐-sport卡"><td class="l" data-label="日期">2026-12-09</td><td class="l title" data-label="名稱">卡多摩-齊齊玩具</td><td data-label="台幣">388</td><td class="l" data-label="卡別">永豐-sport卡</td><td data-label="使用點數">0</td><td data-label="手續費">0</td><td data-label="實際消費金額">388</td><td data-label="回饋金（點數）">16</td><td class="yu" data-label="鈺">186</td><td data-label="月">202</td><td class="l" data-label="總算日期">—</td><td class="l note" data-label="備註"></td></tr></tbody><tfoot><tr data-totals="1"><td class="l" data-label="合計">合計</td><td class="l" data-label=""></td><td data-label="台幣合計">26,678</td><td class="l" data-label=""></td><td data-label="使用點數合計">0</td><td data-label="手續費合計">0</td><td data-label="實際消費金額合計">26,678</td><td data-label="回饋金合計">384</td><td class="yu" data-label="鈺合計">10,440</td><td data-label="月合計">16,238</td><td class="l" data-label=""></td><td class="l" data-label=""></td></tr></tfoot></table></div></section></div>
+  <footer>
+    本期算法：信用卡帳單出來才算帳，現金算到當天；還沒出帳單的下期再算，不列在本頁、也不計入本期應付。計算方式：實際消費金額 = 台幣 + 使用點數（折抵為負數）+ 手續費。對半分的項目先扣回饋再對半：鈺 =（實際消費金額 − 回饋金）÷ 2，月 = 實際消費金額 − 鈺（例：實際 200、回饋 20，鈺 90、月 110）。標「鈺固定金額」的項目依約定金額；現金付款、鈺先付的項目（如美容液）以負數列入，月應付鈺、從鈺應付扣除。<br>
+    資料產生日期：2026年12月16日
+  </footer>
+</main>
+<script>
+(function(){
+  var wrap = document.getElementById('search-wrap');
+  var q = document.getElementById('q');
+  if (!wrap || !q) return;
+  wrap.hidden = false;
+  q.addEventListener('input', function(){
+    var needle = q.value.trim();
+    var rows = document.querySelectorAll('tr[data-search]');
+    rows.forEach(function(tr){
+      tr.style.display = (!needle || tr.getAttribute('data-search').indexOf(needle) >= 0) ? '' : 'none';
+    });
+    var totals = document.querySelectorAll('tr[data-totals]');
+    totals.forEach(function(tr){ tr.style.display = needle ? 'none' : ''; });
+  });
+})();
+</script>
+</body>
+</html>
